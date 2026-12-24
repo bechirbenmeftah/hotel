@@ -1,0 +1,47 @@
+# Python et Jupyter
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+*.egg-info/
+build/
+dist/
+
+# Secrets et paramètres propres au poste
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+~$*
+*.log
+*.tmp
+
+# Données sources et sorties locales du notebook
+hotel_bookings.csv
+/02_Data/raw/
+/02_Data/processed/
+/06_Notebooks/dataset/
+/06_Notebooks/powerbi/
+/dataset/
+/powerbi/
+*.joblib
+*.pkl
+
+# Power BI — conserver le PBIX validé et les sources PBIP
+*.pbix.lock
+*.pbix.tmp
+*.pbit.tmp
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+**/.pbi/unappliedChanges.json
