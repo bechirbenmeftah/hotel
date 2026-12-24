@@ -1,6 +1,6 @@
 # Utilisation du rapport Power BI
 
-Le dossier `05_PowerBI` contient le rapport original au format PBIX. Les données intégrées permettent de consulter la dernière version enregistrée. Le modèle et les [25 mesures DAX](DAX_Measures.md) correspondent au [catalogue](../01_Cadrage/KPI_Catalogue.xlsx).
+Le dossier `05_PowerBI` contient le rapport `Atelier Power BI.pbix` avec les références de fond de page renommées. Les données intégrées permettent de consulter la dernière version enregistrée. Le modèle et les [25 mesures DAX](DAX_Measures.md) correspondent au [catalogue](../01_Cadrage/KPI_Catalogue.xlsx).
 
 ## Avant une démonstration
 

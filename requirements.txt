@@ -1,4 +1,4 @@
-# HotelInsight | Python 3.12
+# Atelier Power BI | Python 3.12
 # Versions utilisées pour vérifier les deux modèles sur le CSV du projet.
 numpy==2.3.5
 pandas==2.2.3

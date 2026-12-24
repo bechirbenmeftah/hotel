@@ -1,4 +1,4 @@
-# Mesures DAX de HotelInsight
+# Mesures DAX d’Atelier Power BI
 
 Les codes correspondent au catalogue des KPI. Le modèle héberge les mesures dans History.
 

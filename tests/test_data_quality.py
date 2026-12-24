@@ -1,4 +1,4 @@
-"""Tests de non-régression sur la copie HotelInsight. Exécuter avec Python et pandas."""
+"""Tests de non-régression sur la copie Atelier Power BI. Exécuter avec Python et pandas."""
 import os
 import unittest
 from pathlib import Path

@@ -13,4 +13,4 @@ Reprise locale du projet existant. Les étapes désignent des lots d’intégrat
 
 ## Historique repris
 
-Les commits 0d0270c, f1b40d1 et 41d294e documentent respectivement l’initialisation, l’arrivée du notebook et la documentation qualité.
+Les commits 83d9e60, 0b14dc0 et bee8c1c documentent respectivement l’initialisation, l’arrivée du notebook et la documentation qualité.

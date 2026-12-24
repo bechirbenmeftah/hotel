@@ -1,4 +1,4 @@
-# HotelInsight — Diagnostic de qualité des données
+# Atelier Power BI — Diagnostic de qualité des données
 
 **Décision de traitement.** Conserver les 119 390 observations pour les tableaux historiques. Pour la prédiction, retenir 118 565 dossiers avant restriction du délai et des dates. La différence vient des nuitées et des occupants. Les répétitions restent dans les deux populations.
 
