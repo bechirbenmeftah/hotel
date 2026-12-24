@@ -1,0 +1,16 @@
+# Atelier Power BI | Python 3.12
+# Versions utilisées pour vérifier les deux modèles sur le CSV du projet.
+numpy==2.3.5
+pandas==2.2.3
+matplotlib==3.10.8
+scikit-learn==1.8.0
+joblib==1.5.3
+threadpoolctl==3.6.0
+
+# Exécution interactive du notebook
+ipykernel>=6.29,<8
+jupyterlab>=4.2,<5
+
+nbformat>=5.10,<6
+ipython>=8.20,<10
+matplotlib-inline>=0.1.7,<0.3
