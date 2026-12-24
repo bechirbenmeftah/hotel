@@ -60,7 +60,7 @@ Les exclusions distinctes représentent 180 + 715 − 70 = **825 lignes**. Parmi
 ## 6. Validation avant diffusion
 
 1. Exécuter les [tests de référence](../tests/test_data_quality.py) selon le [guide](README.md). Les anomalies attendues sont comptées pour détecter une dérive.
-2. Avant de relancer le notebook, conserver la définition de `score` qui accepte le paramètre de capacité. La seconde définition de la version initiale bloque l’analyse de sensibilité.
+2. Vérifier les cinq scénarios de capacité. La version intégrée conserve une seule définition de `score` pour corriger le blocage initial.
 3. Vérifier l’unicité des identifiants dans chaque export, leur présence dans History et l’absence de chevauchement entre les deux tests. Dans Power BI, contrôler la conversion de `risk` importé comme texte sur quelques dossiers des deux horizons.
 4. Rapprocher les totaux des feuilles Historique et Ciblage du [catalogue](../01_Cadrage/KPI_Catalogue.xlsx). Le premier test repère 345 cas sur 755 alertes. La conclusion rédigée dans le notebook initial mentionne encore 331 cas. Les résultats recalculés et la matrice de confusion donnent 345.
 

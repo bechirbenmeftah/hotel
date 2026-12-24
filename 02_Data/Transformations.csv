@@ -1,0 +1,7 @@
+﻿controle,lignes,traitement
+Lignes identiques,31994,Conserver et signaler
+"Tarif négatif ou au-dessus du quantile 99,9 %",121,"Signaler, exclure le tarif des prédicteurs"
+Aucun occupant connu,180,Exclure du modèle
+Enfants manquants,4,Imputer dans le pipeline
+Séjour sans nuitée,715,Exclure du modèle
+Statut antérieur à la réservation,0,Exclure du modèle

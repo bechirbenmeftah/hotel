@@ -4,8 +4,8 @@ Bechir, Eya et Seif utilisent chacun leur propre compte GitHub. Toute personne p
 
 ## Organiser le travail
 
-- `main` conserve les versions validées pour la démonstration.
-- `develop` regroupe les changements en cours de validation. Après le premier commit sur `main`, créer cette branche une seule fois avec `git switch -c develop` puis `git push -u origin develop`.
+- `master` conserve les versions validées pour la démonstration.
+- `develop` regroupe les changements en cours de validation. Les branches integration/s0 à integration/s5 conservent les étapes de reprise locale.
 - Créer une branche courte par changement. Utiliser `feature/`, `fix/`, `docs/` ou `test/` selon le besoin.
 - Décrire le résultat attendu dans une issue GitHub ou une tâche Jira. Indiquer le responsable, le livrable et les critères de validation.
 
@@ -23,13 +23,13 @@ Une fois le catalogue rédigé et vérifié, examiner les modifications avant l�
 
 ```bash
 git status
-git add 01_Cadrage/catalogue-kpi.md
+git add 01_Cadrage/KPI_Catalogue.xlsx
 git diff --cached
 git commit -m "docs: préciser les dénominateurs des taux de désistement"
 git push -u origin docs/catalogue-kpi
 ```
 
-Ouvrir une pull request vers `develop`. Un autre membre reproduit le contrôle, laisse son avis et signale les écarts. Après validation, fusionner puis supprimer la branche de travail. Pour une livraison, ouvrir une pull request de `develop` vers `main` et mettre à jour [CHANGELOG.md](CHANGELOG.md) avec la date réelle de publication.
+Ouvrir une pull request vers `develop`. Un autre membre reproduit le contrôle, laisse son avis et signale les écarts. Après validation, fusionner puis supprimer la branche de travail. Pour une livraison, ouvrir une pull request de `develop` vers `master` et mettre à jour [CHANGELOG.md](CHANGELOG.md) avec la date réelle de publication.
 
 ## Partager le fichier Power BI
 
