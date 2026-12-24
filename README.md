@@ -1,61 +1,53 @@
-# HotelInsight
+# Atelier Power BI
 
-**Analyse et prédiction des désistements hôteliers avec Power BI et Machine Learning**
+**Analyse et prédiction des annulations et des non-présentations dans deux hôtels**
 
-Esprit School of Business · Atelier Power BI · 2BA6  
-Équipe projet — Bechir, Eya et Seif
+Esprit School of Business, 2BA6
 
-## Quelle réservation reconfirmer en priorité ?
+Bechir, Eya et Seif
 
-Si l’équipe peut contacter environ un client sur cinq chaque jour, quels dossiers doit-elle examiner en premier ? HotelInsight combine un diagnostic historique et un classement quotidien des réservations par risque de désistement.
+## Quelles réservations reconfirmer en priorité ?
 
-Un **désistement** désigne une annulation explicite ou une non-présentation. Les 20 % représentent une capacité simulée. Le classement permet de mesurer combien de cas on aurait repérés. Seule une expérimentation avec groupe témoin permettrait de mesurer les annulations évitées.
+Nous avons étudié le cas d’une équipe qui peut rappeler environ un client sur cinq chaque jour. Pour choisir les dossiers à traiter en priorité, nous avons comparé deux méthodes sur les mêmes journées de réservation. La première classe les dossiers par risque de désistement. La seconde les sélectionne au hasard.
 
-## Lire le rapport Power BI
+Pour les réservations effectuées en mai et juin 2017 jusqu’à 60 jours avant l’arrivée, le modèle a repéré **345 désistements sur 755 dossiers sélectionnés**, contre 193 pour le tirage au sort. Les deux méthodes disposaient du même nombre de rappels par jour.
 
-Depuis la page d’accueil, choisir l’un des trois tableaux de bord.
+Dans cette étude, un désistement correspond à une annulation ou à une non-présentation. Le quota de 20 % est une hypothèse de travail, arrondie au dossier supérieur chaque jour. Pour savoir combien de désistements un rappel permettrait d’éviter, il faudrait comparer les résultats avec ceux d’un groupe témoin.
 
-| Page | Question métier | Indicateurs principaux |
-| --- | --- | --- |
-| 01 · Suivi des désistements | Quel hôtel concentre les désistements et à quelle période ? | Réservations, séjours réalisés, annulations, absences, taux combiné |
-| 02 · Analyse approfondie | Quels profils justifient un suivi particulier ? | Taux par délai, contribution des segments, écart entre nouveaux clients et clients récurrents |
-| 03 · Risque et suivi des réservations | Quels dossiers examiner aujourd’hui ? | Rang, risque estimé, alertes, cas détectés, précision et rappel |
+## Les trois pages du rapport Power BI
 
-Les pages 01 et 02 utilisent les dates d’arrivée prévues. La page 03 utilise la date de réservation reconstituée. Ses filtres affichent des décisions déjà calculées en Python.
+1. **Suivi des désistements.** La première page présente les réservations, les séjours réalisés, les annulations et les absences. Elle permet de comparer les deux hôtels mois par mois.
+2. **Analyse approfondie.** La deuxième page montre comment le taux de désistement varie selon le délai de réservation, le segment de marché et la fidélité des clients.
+3. **Risque et suivi des réservations.** La dernière page présente les dossiers à reconfirmer pour la journée sélectionnée. Elle indique aussi combien de désistements le modèle a repérés et combien lui ont échappé.
 
-## Données et repères de contrôle
+Les deux premières pages utilisent la date d’arrivée prévue. La troisième utilise la date de réservation, que nous avons reconstituée en soustrayant le délai de réservation à la date d’arrivée. Les filtres affichent les rangs calculés en Python.
 
-Le jeu **Hotel Booking Demand** contient 119 390 lignes et 32 colonnes pour City Hotel et Resort Hotel. Les arrivées prévues vont du 1er juillet 2015 au 31 août 2017. Sur l’historique complet, 43 017 annulations et 1 207 non-présentations représentent 44 224 désistements, soit **37,04 %**.
+## Données et résultats
 
-Les lignes identiques sont signalées et conservées. Sans identifiant source, plusieurs chambres d’un même groupe peuvent être indiscernables. Le champ technique `booking_id` dépend de l’ordre des lignes. Il faut donc régénérer les trois tables ensemble.
+Le fichier **Hotel Booking Demand** regroupe 119 390 réservations et 32 variables pour City Hotel et Resort Hotel. Les arrivées prévues s’échelonnent du 1er juillet 2015 au 31 août 2017. Sur cette période, les deux hôtels ont enregistré 43 017 annulations et 1 207 non-présentations, soit **37,04 % de désistements**.
+
+Nous avons conservé les lignes identiques, car elles peuvent correspondre à plusieurs chambres réservées par un même groupe. Le fichier source ne contient aucun identifiant unique permettant de les distinguer.
+
+### Résultats par délai de réservation
 
 | Délai avant arrivée | Période de réservation du test | Modèle | Dossiers | Précision | Rappel |
-| --- | --- | --- | ---: | ---: | ---: |
+| - | - | - | -: | -: | -: |
 | 0 à 60 jours | Mai et juin 2017 | Boosting_7 | 3 659 | 45,70 % | 35,97 % |
 | 61 à 180 jours | Janvier et février 2017 | Boosting_15 | 6 193 | 63,87 % | 29,63 % |
 
-Les périodes et populations diffèrent. Pour le premier test, le modèle repère 345 désistements parmi 755 alertes, contre 193 pour le tirage de référence au même quota. Le quota est arrondi à l’entier supérieur chaque jour. Au-delà de 180 jours, seule l’analyse historique est disponible.
+La précision indique la part des dossiers signalés qui ont abouti à un désistement. Le rappel indique la part de tous les désistements que le modèle a repérés. Les deux tests portent sur des périodes et des groupes de clients différents. Les réservations effectuées plus de 180 jours à l’avance figurent uniquement dans l’analyse historique.
 
 ## Organisation du dépôt
 
-Le ZIP complet contient les données et les sorties locales en plus des fichiers suivis par Git. Pour une copie clonée, suivre le [guide des données](02_Data/README.md). Consulter le [suivi des sprints](04_Scrum_Jira/README.md) et le [guide GitHub](GITHUB.md) avant la publication.
+Le [cadrage](01_Cadrage/README.md) présente les questions métier et le [catalogue des indicateurs](01_Cadrage/KPI_Catalogue.xlsx) détaille les calculs. Le [dictionnaire des données](02_Data/Data_Dictionary.xlsx) décrit les 32 variables. Le [diagnostic qualité](02_Data/Data_Quality.md) explique les choix de préparation.
 
-| Dossier | Contenu |
-| --- | --- |
-| `01_Cadrage/` | Problématique, besoins, questions décisionnelles et catalogue des KPI |
-| `02_Data/` | Sources, licence, dictionnaire et diagnostic qualité |
-| `03_Planning/` | Planning GanttProject, jalons et responsabilités |
-| `04_Scrum_Jira/` | Backlogs, suivi Excel, revues et rétrospectives |
-| `05_PowerBI/` | Rapport, mesures DAX, documentation des relations et captures |
-| `06_Notebooks/` | Notebook, données locales et exports reproductibles |
-| `07_Models/` | Fiches des modèles et protocole d’évaluation |
-| `08_Reports/` | Rapports de sprint et rapport final |
-| `09_Presentation/` | Supports de soutenance |
-| `tests/` | Contrôles des données et des prédictions |
+Le [notebook](06_Notebooks/main.ipynb) contient l’analyse et l’entraînement des modèles. Le [protocole](07_Models/README.md) précise les périodes retenues pour chaque test. Le [bilan technique](08_Reports/Bilan_technique.md) présente les résultats et leurs limites.
 
-## Reproduire l’analyse
+## Reproduire l’analyse sous Windows
 
-Depuis la racine du dépôt sous Windows, avec Python 3.12 et PowerShell, préparer l’environnement suivant.
+L’archive complète contient le CSV et les résultats locaux. Si vous avez cloné le dépôt, suivez le [guide des données](02_Data/README.md) pour placer le CSV au bon endroit.
+
+Avec Python 3.12 installé, ouvrez PowerShell à la racine du dépôt et lancez les commandes suivantes.
 
 ```powershell
 py -3.12 -m venv .venv
@@ -65,10 +57,12 @@ py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m unittest discover -s tests -v
 ```
 
-Le script exécute les cellules en ordre dans un nouveau processus IPython. Il écrit une copie illustrée dans `06_Notebooks/powerbi/main_execute.ipynb`, onze CSV dans le même dossier et deux modèles dans `07_Models/`. Les tests des exports nécessitent ces CSV. Pour le travail interactif, lancer `.\.venv\Scripts\python.exe -m jupyterlab`, puis ouvrir `06_Notebooks/main.ipynb`.
+Le script enregistre le notebook exécuté et onze fichiers CSV dans `06_Notebooks/powerbi/`. Les deux modèles sont dans `07_Models/`. Pour travailler dans JupyterLab, lancez `.\.venv\Scripts\python.exe -m jupyterlab` et ouvrez `06_Notebooks/main.ipynb`.
 
-Ouvrir [le guide Power BI](05_PowerBI/README.md) avant l’actualisation. Voir le [bilan technique](08_Reports/Bilan_technique.md) pour les limites et les recommandations. Le dossier local Prive contient les documents du cours et les fichiers d’origine hors Git.
+Avant d’actualiser le rapport, consultez le [guide Power BI](05_PowerBI/README.md). Comme l’identifiant `booking_id` dépend de l’ordre des lignes, régénérez toujours les trois tables du rapport ensemble.
 
-## Collaboration
+## Travail en équipe
 
-L’équipe organise l’analyse selon CRISP-DM et le suivi des tâches avec Scrum, Jira, Excel et GanttProject. Les règles de revue GitHub et de modification du PBIX figurent dans [CONTRIBUTING.md](CONTRIBUTING.md). Les changements intégrés sont consignés dans [CHANGELOG.md](CHANGELOG.md).
+Nous avons organisé l’analyse selon les phases de CRISP-DM. Le [planning](03_Planning/README.md) et le [suivi des sprints](04_Scrum_Jira/README.md) relient chaque étape aux livrables du projet.
+
+Les [règles de contribution](CONTRIBUTING.md) expliquent comment proposer une modification et partager le fichier Power BI. Le [guide GitHub](GITHUB.md) décrit la publication du dépôt. Le [journal des modifications](CHANGELOG.md) récapitule les changements intégrés.

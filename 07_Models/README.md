@@ -3,7 +3,7 @@
 Le notebook ajuste le prétraitement sur l’entraînement uniquement. Il exploite 17 variables, sans statut final, date du statut, tarif ni chambre attribuée. Le risque estime la probabilité d’annulation ou d’absence à partir des informations supposées disponibles à la réservation.
 
 | Critère | 0 à 60 jours | 61 à 180 jours |
-| --- | --- | --- |
+| - | - | - |
 | Fichier local | hotel_model.joblib | long_model.joblib |
 | Estimateur | Boosting_7 | Boosting_15 |
 | Entraînement | Sept. 2015 à oct. 2016, 30 608 cas | Juil. 2015 à juin 2016, 18 182 cas |

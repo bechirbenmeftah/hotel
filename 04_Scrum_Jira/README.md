@@ -3,7 +3,7 @@
 Le cahier des charges mentionne un cadrage S0. Le fichier « Sprint Projet.txt » détaille cinq sprints numérotés de 1 à 5. Cette répartition documente la reprise du travail préexistant. Les jalons Git datent de l’intégration locale. Ils ne prouvent aucune réunion ni validation antérieure.
 
 | Étape | Phase dominante | Incrément à examiner | Branche |
-| --- | --- | --- | --- |
+| - | - | - | - |
 | S0 | Compréhension métier | [Questions et critères](../01_Cadrage/README.md) | integration/s0-cadrage |
 | S1 | Compréhension métier et données | [Dictionnaire](../02_Data/Data_Dictionary.xlsx), [catalogue](../01_Cadrage/KPI_Catalogue.xlsx) et contrôles | integration/s1-donnees |
 | S2 | Préparation | [Journal des transformations](../02_Data/Transformations.csv), dates et populations | integration/s2-preparation |

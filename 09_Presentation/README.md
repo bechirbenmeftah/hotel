@@ -1,4 +1,4 @@
-# Démonstration de HotelInsight
+# Présentation du projet Atelier Power BI
 
 1. Expliquer la contrainte d’un dossier sur cinq et distinguer annulation et absence.
 2. Comparer les hôtels à période identique, puis les contributions et les taux des segments.
