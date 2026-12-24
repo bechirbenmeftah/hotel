@@ -11,5 +11,6 @@ threadpoolctl==3.6.0
 ipykernel>=6.29,<8
 jupyterlab>=4.2,<5
 
-nbclient>=0.10,<0.11
 nbformat>=5.10,<6
+ipython>=8.20,<10
+matplotlib-inline>=0.1.7,<0.3
