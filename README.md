@@ -36,9 +36,9 @@ Les lignes identiques sont signalées et conservées. Sans identifiant source, p
 
 Les périodes et populations diffèrent. Pour le premier test, le modèle repère 345 désistements parmi 755 alertes, contre 193 pour le tirage de référence au même quota. Le quota est arrondi à l’entier supérieur chaque jour. Au-delà de 180 jours, seule l’analyse historique est disponible.
 
-## Organisation prévue du dépôt
+## Organisation du dépôt
 
-Ce socle contient les fichiers de configuration et de collaboration. Ajouter les dossiers au fil de l’intégration des livrables.
+Le ZIP complet contient les données et les sorties locales en plus des fichiers suivis par Git. Pour une copie clonée, suivre le [guide des données](02_Data/README.md). Consulter le [suivi des sprints](04_Scrum_Jira/README.md) et le [guide GitHub](GITHUB.md) avant la publication.
 
 | Dossier | Contenu |
 | --- | --- |
@@ -60,16 +60,14 @@ Depuis la racine du dépôt sous Windows, avec Python 3.12 et PowerShell, prépa
 ```powershell
 py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
-New-Item -ItemType Directory -Force -Path 06_Notebooks/dataset, 05_PowerBI
+.\.venv\Scripts\python.exe tests/test_data_quality.py
+.\.venv\Scripts\python.exe 06_Notebooks/executer.py
+.\.venv\Scripts\python.exe -m unittest discover -s tests -v
 ```
 
-1. Copier le notebook du projet dans `06_Notebooks/main.ipynb` et le rapport dans `05_PowerBI/HotelInsight.pbix`. Ces noms sont les conventions du dépôt.
-2. Placer la copie autorisée de `hotel_bookings.csv` dans `06_Notebooks/dataset/`. Consigner l’origine et la licence dans `02_Data/` avant toute redistribution. Pour vérifier le fichier, utiliser `Get-FileHash .\06_Notebooks\dataset\hotel_bookings.csv`. L’empreinte SHA-256 attendue est `7c2ae42a7353905ea136e5c2287f17c92c5435826598bfbb8491c6f0c7b1fc06`.
-3. Lancer `.\.venv\Scripts\python.exe -m jupyterlab` et ouvrir `06_Notebooks/main.ipynb`. Le dossier de travail du noyau doit être `06_Notebooks/`.
-4. **Point à corriger dans le notebook initial** — La seconde définition de `score` supprime le paramètre de capacité. Conserver la première définition `score(model, part, capacity=CAPACITY)` et retirer uniquement la redéfinition à deux arguments. Redémarrer le noyau et exécuter toutes les cellules. Vérifier les cinq scénarios de capacité et les chiffres du tableau ci-dessus.
-5. Dans Power BI Desktop, ouvrir le rapport et modifier les sources des requêtes `History`, `Scores` et `ScoresLong` pour viser les CSV correspondants dans `06_Notebooks/powerbi/`. Actualiser les trois tables et vérifier leurs effectifs respectifs de 119 390, 3 659 et 6 193 lignes.
+Le script exécute les cellules en ordre dans un nouveau processus IPython. Il écrit une copie illustrée dans `06_Notebooks/powerbi/main_execute.ipynb`, onze CSV dans le même dossier et deux modèles dans `07_Models/`. Les tests des exports nécessitent ces CSV. Pour le travail interactif, lancer `.\.venv\Scripts\python.exe -m jupyterlab`, puis ouvrir `06_Notebooks/main.ipynb`.
 
-Le fichier [requirements.txt](requirements.txt) cible l’environnement de vérification Python 3.12. Le notebook initial a été enregistré sous Python 3.14. Régénérer les modèles avec l’environnement choisi avant de les utiliser.
+Ouvrir [le guide Power BI](05_PowerBI/README.md) avant l’actualisation. Voir le [bilan technique](08_Reports/Bilan_technique.md) pour les limites et les recommandations. Le dossier local Prive contient les documents du cours et les fichiers d’origine hors Git.
 
 ## Collaboration
 
