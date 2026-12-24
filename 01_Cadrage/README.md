@@ -1,9 +1,9 @@
-# Note de cadrage d’Atelier Power BI
+# Cadrage du projet Atelier Power BI
 
 Le responsable des réservations dispose d’un temps de rappel limité. Quels dossiers reconfirmer en priorité si son équipe peut contacter environ une réservation sur cinq par jour ? La direction suit les volumes, le service commercial cible les segments et l’équipe BI mesure les erreurs.
 
 | Question décisionnelle | Indicateurs du catalogue | Support |
-| --- | --- | --- |
+| - | - | - |
 | Quel volume aboutit à un séjour ? | K01, K04, K09 | Page 01 |
 | Quelle part relève des absences ou des annulations ? | K02, K03, K06, K07 | Page 01 |
 | Quels mois et hôtels concentrent les désistements ? | K05, K08, K09 | Page 01 |

@@ -1,6 +1,6 @@
-# Exploitation du rapport Atelier Power BI
+# Utilisation du rapport Power BI
 
-Le fichier [Atelier Power BI.pbix](<Atelier Power BI.pbix>) est le rapport fourni, conservé à l’identique. Les données intégrées permettent de consulter la dernière version enregistrée. Le modèle et les [25 mesures DAX](DAX_Measures.md) correspondent au [catalogue](../01_Cadrage/KPI_Catalogue.xlsx).
+Le dossier `05_PowerBI` contient le rapport original au format PBIX. Les données intégrées permettent de consulter la dernière version enregistrée. Le modèle et les [25 mesures DAX](DAX_Measures.md) correspondent au [catalogue](../01_Cadrage/KPI_Catalogue.xlsx).
 
 ## Avant une démonstration
 
